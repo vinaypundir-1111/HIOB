@@ -1,0 +1,23 @@
+Telegram signals - not setup
+
+The user's working code reveals everything wrong with our implementation. Let me fix it precisely from their working files:
+
+
+Wrong base URL: we used trade.miraeassetcm.com → correct is api.mstock.trade
+
+
+
+Wrong content type: we sent JSON → correct is application/x-www-form-urlencoded (form data)
+
+
+
+Wrong endpoints: /MiracleV1/api/login → correct is /openapi/typea/connect/login then /openapi/typea/session/token
+
+
+
+Wrong env vars: MSTOCK_CLIENT_ID → correct is MSTOCK_CLIENT_CODE + MSTOCK_API_KEY
+
+
+
+Wrong HTTP lib: we used requests → working code uses httpx
+
